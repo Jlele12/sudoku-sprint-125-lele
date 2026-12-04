@@ -162,8 +162,9 @@ def main():
         import os
         files = sorted(os.listdir("/input"))
         name = files[0]
+        stem = name[:-3] if name.endswith(".in") else name
         inp = "/input/" + name
-        outp = "/output/" + name
+        outp = "/output/" + stem + ".out"
     with open(inp, "rb") as f:
         data = f.read().decode()
     lines = data.split("\n")
