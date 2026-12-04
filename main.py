@@ -155,8 +155,15 @@ def solve(g):
     return None
 
 def main():
-    inp = sys.argv[1] if len(sys.argv) > 1 else "/input/entry.in"
-    outp = sys.argv[2] if len(sys.argv) > 2 else "/output/entry.out"
+    argv = sys.argv
+    if len(argv) > 2:
+        inp, outp = argv[1], argv[2]
+    else:
+        import os
+        files = sorted(os.listdir("/input"))
+        name = files[0]
+        inp = "/input/" + name
+        outp = "/output/" + name
     with open(inp, "rb") as f:
         data = f.read().decode()
     lines = data.split("\n")
